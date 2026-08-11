@@ -68,7 +68,7 @@ $user     = $loggedIn ? auth()->user() : null;
     </div>
 </main>
 
-<script src="<?= base_url('assets/js/jquery.min.js') ?>"></script>
-<script src="<?= base_url('assets/js/dashboard.js') ?>"></script>
+<script src="<?= base_url('assets/js/jquery.min.js?v=1') ?>"></script>
+<script src="<?= base_url('assets/js/dashboard.js?v=2') ?>"></script>
 </body>
 </html>

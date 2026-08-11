@@ -80,7 +80,7 @@ class Validation extends BaseConfig
     public array $badge = [
         'category_id'   => 'permit_empty|is_natural_no_zero',
         'label'         => 'required|max_length[120]',
-        'workflow_file' => 'required|max_length[120]|regex_match[/^[A-Za-z0-9._-]+\.ya?ml$/]',
+        'workflow_file' => 'required|max_length[120]|regex_match[/^[A-Za-z0-9._\-\/]+\.(yml|yaml|toml|json)$/]',
         'sort_order'    => 'permit_empty|integer',
     ];
 
@@ -91,7 +91,7 @@ class Validation extends BaseConfig
         ],
         'workflow_file' => [
             'required'    => 'Workflow file is required (e.g. production.yml).',
-            'regex_match' => 'Workflow file must end in .yml or .yaml and use only letters, digits, dots, dashes or underscores.',
+            'regex_match' => 'Workflow file must end in .yml, .yaml, .toml or .json (e.g. production.yml, ci/build.yml).',
         ],
     ];
 }

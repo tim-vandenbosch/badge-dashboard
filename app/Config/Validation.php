@@ -65,7 +65,7 @@ class Validation extends BaseConfig
     ];
 
     public array $category = [
-        'project_id' => 'required|is_natural_no_zero',
+        'project_id' => 'permit_empty|is_natural_no_zero',
         'name'       => 'required|max_length[120]',
         'sort_order' => 'permit_empty|integer',
     ];
@@ -78,7 +78,7 @@ class Validation extends BaseConfig
     ];
 
     public array $badge = [
-        'category_id'   => 'required|is_natural_no_zero',
+        'category_id'   => 'permit_empty|is_natural_no_zero',
         'label'         => 'required|max_length[120]',
         'workflow_file' => 'required|max_length[120]|regex_match[/^[A-Za-z0-9._-]+\.ya?ml$/]',
         'sort_order'    => 'permit_empty|integer',

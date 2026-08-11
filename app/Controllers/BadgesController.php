@@ -112,7 +112,7 @@ final class BadgesController extends BaseController
         $payload = [
             'category_id'   => $category->id,
             'label'         => $valid['label'] ?? '',
-            'workflow_file' => self::normalizeWorkflowFile($valid['workflow_file'] ?? ''),
+            'workflow_file' => trim($valid['workflow_file'] ?? ''),
             'sort_order'    => (int) ($valid['sort_order'] ?? 0),
         ];
 
@@ -155,22 +155,5 @@ final class BadgesController extends BaseController
     private function notFound(): RedirectResponse
     {
         return $this->redirectHome()->with('error', 'Badge not found.');
-    }
-
-    /**
-     * If the user pasted a full GitHub Actions URL, extract just the
-     * workflow-file path so it can be combined with the project's
-     * owner/repo to build the badge image/action link consistently.
-     */
-    private static function normalizeWorkflowFile(string $value): string
-    {
-        $value = trim($value);
-        if ($value === '') {
-            return '';
-        }
-        if (preg_match('#^https?://github\.com/[^/]+/[^/]+/actions/workflows/(.+)$#i', $value, $m)) {
-            return '/' . ltrim($m[1], '/');
-        }
-        return $value;
     }
 }

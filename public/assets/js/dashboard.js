@@ -33,10 +33,18 @@
         }
     }
 
+    function resolveActionUrl(owner, repo, workflow) {
+        if (!workflow) workflow = '';
+        if (/^https?:\/\//i.test(workflow)) {
+            return workflow;
+        }
+        return 'https://github.com/' + owner + '/' + repo + '/actions/workflows/' + workflow.replace(/^\/+/, '');
+    }
+
     function badgeRowHtml(project, category, badge) {
         var owner = project.github_owner, repo = project.github_repo;
-        var action = 'https://github.com/' + owner + '/' + repo + '/actions/workflows/' + badge.workflow_file;
-        var img = 'https://github.com/' + owner + '/' + repo + '/actions/workflows/' + badge.workflow_file + '/badge.svg';
+        var action = resolveActionUrl(owner, repo, badge.workflow_file);
+        var img = action + '/badge.svg';
         return ''
             + '<div class="bd-badge-row" data-badge-id="' + badge.id + '" style="display:none">'
             +   '<a href="' + action + '" target="_blank" rel="noopener">'

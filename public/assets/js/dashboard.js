@@ -214,6 +214,26 @@
                             $target = $form.closest('.bd-card, .bd-cat, .bd-badge-row, [data-project-id], [data-category-id], [data-badge-id]');
                         }
                         $target.fadeOut(180, function () { $(this).remove(); });
+                    } else if (action && action.indexOf('save-') === 0) {
+                        // Edit-form submission: jump back to the parent index page
+                        // so the user sees the updated row in context.
+                        var redirect = $form.data('redirect');
+                        if (redirect) {
+                            window.location.href = redirect;
+                        } else {
+                            var cat = (resp.badge && resp.badge.category_id)
+                                || (resp.category && resp.category.project_id)
+                                || (resp.project && resp.project.id);
+                            if (action === 'save-badge' && resp.badge) {
+                                window.location.href = '/categories/' + resp.badge.category_id + '/badges';
+                            } else if (action === 'save-category' && resp.category) {
+                                window.location.href = '/projects/' + resp.category.project_id;
+                            } else if (action === 'save-project' && resp.project) {
+                                window.location.href = '/';
+                            } else {
+                                window.location.href = '/';
+                            }
+                        }
                     } else {
                         applyAction($, $form, resp);
                         $form[0].reset();

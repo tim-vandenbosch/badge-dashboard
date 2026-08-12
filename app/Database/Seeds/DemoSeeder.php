@@ -31,11 +31,8 @@ final class DemoSeeder extends Seeder
             $users->save($user);
             $user = $users->findById($users->getInsertID());
             $users->addToDefaultGroup($user);
-
-            echo "Created demo user ({$email} / {$password})\n";
         } else {
             $user = $existing;
-            echo "Demo user already exists ({$email})\n";
         }
 
         $projectModel = model(ProjectModel::class);
@@ -64,10 +61,6 @@ final class DemoSeeder extends Seeder
                 'workflow_file' => 'production.yml',
                 'sort_order'    => 0,
             ]);
-
-            echo "Seeded project e-torch-eu/sapp with one category and one badge.\n";
-        } else {
-            echo "Project already exists for demo user, skipping.\n";
         }
     }
 }

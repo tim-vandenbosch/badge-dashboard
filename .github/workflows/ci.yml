@@ -41,8 +41,16 @@ jobs:
 
             - name: 🔬 Testing code
               run: composer test
+              env:
+                # The MySQL service is configured with MYSQL_ROOT_PASSWORD=root.
+                # PHPUnit's database.tests.* env block in phpunit.dist.xml only
+                # sets defaults — we override them here so the test DB is reachable.
+                database.tests.hostname: 127.0.0.1
+                database.tests.database: tests
+                database.tests.username: root
+                database.tests.password: root
+                database.tests.DBDriver: MySQLi
+                database.tests.DBPrefix: ""
 
             - name: Check PHP syntax
               run: find app -name "*.php" -print0 | xargs -0 -n1 -P8 php -l
-
-            # Adding database testing steps here if needed

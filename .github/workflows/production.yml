@@ -1,0 +1,43 @@
+name: Production test and deploy
+
+on:
+    push:
+        branches:
+            - production
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checking repository
+              uses: actions/checkout@v4
+
+            - name: Setup PHP with tools
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: "8.4"
+                  extensions: mbstring, intl, xml, curl, zip, bcmath
+                  coverage: none
+
+            - name: Validate composer.json and composer.lock
+              run: composer validate --strict
+
+            - name: Install dependencies
+              run: composer install --no-interaction --prefer-dist --no-progress --no-suggest --optimize-autoloader --no-dev
+
+            - name: Check PHP syntax
+              run: find app -name "*.php" -print0 | xargs -0 -n1 -P8 php -l
+
+            # Optional: uncomment and configure secrets to deploy to a production server
+            # - name: Deploy to production server
+            #   uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+            #   with:
+            #       server: ${{ secrets.FTP_HOST }}
+            #       username: ${{ secrets.FTP_USER }}
+            #       password: ${{ secrets.FTP_PASSWORD }}
+            #       security: strict
+            #       server-dir: /public_html/production

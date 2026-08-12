@@ -137,6 +137,22 @@ public/
 
 ---
 
+## CI / CD
+
+Three GitHub Actions workflows are configured under `.github/workflows/`:
+
+| File | Trigger | What it does |
+| --- | --- | --- |
+| `ci.yml` | push to `feature/*`, `bugfix/*`, `hotfix/*`, `release/*`, `copilot/*`; PRs against `main`/`acceptance`/`production` | Spins up PHP 8.4 + MySQL 8, validates composer, runs the PHPUnit test suite (`composer test`), syntax-checks every PHP file under `app/`. |
+| `acceptance_deploy.yml` | push to `acceptance` branch | Same build as CI (dependencies only, no tests). FTP deploy step is present but commented out — uncomment and add `FTP_HOST_ACC` / `FTP_USER_ACC` / `FTP_PASS_ACC` secrets to ship to an acceptance server. |
+| `production.yml` | push to `production` branch | Production build with `--no-dev`, no test step. FTP deploy step present but commented out — wire up `FTP_HOST` / `FTP_USER` / `FTP_PASSWORD` secrets to ship live. |
+
+Branch convention: `feature/<slug>`, `bugfix/<slug>`, `hotfix/<slug>`, `release/<slug>`,
+`copilot/<slug>` for development. Promotion to acceptance / production happens by
+merging into the `acceptance` or `production` long-lived branches.
+
+---
+
 ## Security
 
 - Authentication: **CodeIgniter Shield** (email + password, session-based).

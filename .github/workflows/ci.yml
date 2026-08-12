@@ -1,0 +1,48 @@
+name: CI
+
+on:
+    push:
+        branches: ["feature/*", "bugfix/*", "hotfix/*", "release/*", "copilot/*"]
+    pull_request:
+        branches: ["main", "acceptance", "production"]
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        services:
+          mysql:
+            image: mysql:8.0
+            env:
+              MYSQL_ROOT_PASSWORD: root
+              MYSQL_DATABASE: tests
+            ports:
+              - 3306:3306
+            options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+        steps:
+            - name: Checking repository
+              uses: actions/checkout@v4
+
+            - name: Setup PHP with tools
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: "8.4"
+                  extensions: intl, mbstring, json, mysqli, pdo, pdo_mysql, zip, xml, curl
+                  coverage: xdebug
+
+            - name: ✅ Validate composer.json and composer.lock
+              run: composer validate --no-check-all
+
+            - name: Install PHP dependencies
+              run: composer install --no-interaction --prefer-dist
+
+            - name: 🔬 Testing code
+              run: composer test
+
+            - name: Check PHP syntax
+              run: find app -name "*.php" -print0 | xargs -0 -n1 -P8 php -l
+
+            # Adding database testing steps here if needed

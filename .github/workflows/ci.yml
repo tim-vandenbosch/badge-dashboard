@@ -40,17 +40,22 @@ jobs:
               run: composer install --no-interaction --prefer-dist
 
             - name: 🔬 Testing code
-              run: composer test
-              env:
-                # The MySQL service is configured with MYSQL_ROOT_PASSWORD=root.
-                # PHPUnit's database.tests.* env block in phpunit.dist.xml only
-                # sets defaults — we override them here so the test DB is reachable.
-                database.tests.hostname: 127.0.0.1
-                database.tests.database: tests
-                database.tests.username: root
-                database.tests.password: root
-                database.tests.DBDriver: MySQLi
-                database.tests.DBPrefix: ""
+              # The MySQL service is configured with MYSQL_ROOT_PASSWORD=root.
+              # We write a .env file from the workflow so PHP's DotEnv can read
+              # the test database config. This avoids any quirks with GitHub's
+              # env propagation (dots in keys, getenv() vs $_ENV precedence).
+              run: |
+                  cat > .env <<'ENVEOF'
+                  CI_ENVIRONMENT=testing
+                  database.tests.hostname=127.0.0.1
+                  database.tests.database=tests
+                  database.tests.username=root
+                  database.tests.password=root
+                  database.tests.DBDriver=MySQLi
+                  database.tests.DBPrefix=
+                  ENVEOF
+                  composer test
+                  rm -f .env
 
             - name: Check PHP syntax
               run: find app -name "*.php" -print0 | xargs -0 -n1 -P8 php -l

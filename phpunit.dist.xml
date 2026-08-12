@@ -51,7 +51,8 @@
         <const name="CONFIGPATH" value="./app/Config/"/>
         <!-- Directory containing the front controller (index.php) -->
         <const name="PUBLICPATH" value="./public/"/>
-        <!-- Database configuration -->
+        <!-- Database configuration. Local defaults (empty password) are set here.
+             CI overrides these via the workflow's env block before invoking PHPUnit. -->
         <env name="database.tests.hostname" value="127.0.0.1"/>
         <env name="database.tests.database" value="tests"/>
         <env name="database.tests.username" value="root"/>
